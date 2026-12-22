@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>果创水果包装</title>
+<meta name="description" content="果创线上服务平台">
+<meta property="og:title" content="果创水果包装">
+<meta property="og:description" content="果创线上服务平台">
+<meta property="og:image" content="http://192.168.0.4:8060/img/logo.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="果创水果包装">
+<meta name="twitter:description" content="果创线上服务平台">
+<meta name="twitter:image" content="http://192.168.0.4:8060/img/logo.png">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #dde8d4; color: #22301c; }
+  #app { max-width: 430px; margin: 0 auto; min-height: 100vh; background: linear-gradient(180deg, #5aa93a 0%, #357a26 100%); position: relative; overflow: hidden; }
+  .page { display: none; min-height: 100vh; background: #fff; }
+  .page.active { display: block; }
+  #page-home { background: transparent; }
+
+  /* ---------- home ---------- */
+  .hero { background: linear-gradient(165deg, #83c750 0%, #5aa93a 55%, #3f8a2c 100%); padding: 26px 22px 30px; color: #fff; position: relative; overflow: hidden; }
+  .hero:after { content: ""; position: absolute; right: -40px; top: -40px; width: 180px; height: 180px; border-radius: 50%; background: rgba(255,255,255,.08); }
+  .logo { display: flex; align-items: center; gap: 10px; margin-bottom: 26px; }
+  .logo .mark { width: 46px; height: 46px; border-radius: 50%; background: #fff; color: #4e9c33; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 22px; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+  .logo .name { font-size: 20px; font-weight: 600; letter-spacing: 1px; }
+  .logo .lg { width: 78px; height: auto; background: #fff; border-radius: 10px; padding: 5px; display: block; }
+  .qrgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 8px 0 4px; }
+  .qritem { text-align: center; }
+  .qritem img { width: 100%; border-radius: 10px; display: block; border: 1px solid #eef2ea; }
+  .qritem b { display: block; font-size: 12px; color: #3c4a34; margin-top: 6px; font-weight: 500; }
+  .welcome { font-size: 26px; font-weight: 600; letter-spacing: .5px; }
+  .welcome small { display: block; font-size: 13px; font-weight: 400; opacity: .9; margin-top: 6px; letter-spacing: 0; }
+
+  .home-body { background: linear-gradient(180deg, #3f8a2c 0%, #357a26 100%); padding: 4px 16px 26px; margin-top: -1px; }
+  .card { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,.12); margin-bottom: 12px; cursor: pointer; }
+  .card-main img { width: 100%; height: 190px; object-fit: cover; display: block; }
+  .card-cap { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; }
+  .card-cap .t { font-size: 17px; color: #2f6b20; font-weight: 600; }
+  .card-cap .s { font-size: 13px; color: #7c8a74; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .row2 .card { margin-bottom: 0; }
+  .row2 img { width: 100%; height: 110px; object-fit: cover; display: block; }
+  .row2 .cap { padding: 10px 12px; font-size: 14px; color: #2f6b20; font-weight: 500; display: flex; align-items: center; justify-content: space-between; }
+  .row2 .cap i { font-style: normal; color: #9ab68d; font-size: 12px; }
+  .backbar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; background: #fff; border-bottom: 1px solid #eef2ea; position: sticky; top: 0; z-index: 9; }
+  .backbar .bk { width: 26px; height: 26px; border-radius: 50%; background: #f1f6ec; color: #3f7d2c; display: flex; align-items: center; justify-content: center; font-size: 15px; cursor: pointer; }
+  .backbar .tt { font-size: 16px; font-weight: 600; color: #2b3a24; }
+
+  /* ---------- products ---------- */
+  .pwrap { display: flex; height: calc(100vh - 51px); }
+  .side { width: 94px; background: #f4f8f0; overflow-y: auto; flex: none; }
+  .side .cat { padding: 16px 6px; text-align: center; font-size: 13px; color: #5d6b55; cursor: pointer; position: relative; line-height: 1.4; }
+  .side .cat.active { background: #fff; color: #2f7d22; font-weight: 600; }
+  .side .cat.active:before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 3px; background: #4e9c33; border-radius: 2px; }
+  .pmain { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .tabs { display: flex; gap: 6px; padding: 9px 8px; background: #fff; border-bottom: 1px solid #eef2ea; overflow-x: auto; flex: none; }
+  .tabs::-webkit-scrollbar { height: 4px; }
+  .tabs::-webkit-scrollbar-thumb { background: #c9d6bf; border-radius: 2px; }
+  .tab { flex: none; padding: 5px 11px; border-radius: 13px; background: #f1f4ee; font-size: 12px; color: #59654f; cursor: pointer; border: 1px solid transparent; }
+  .tab.active { background: #eaf6e1; color: #2f7d22; border-color: #8fcf69; }
+  .items { flex: 1; overflow-y: auto; padding: 4px 10px 12px; }
+  .item { display: flex; gap: 10px; padding: 11px 2px; border-bottom: 1px solid #f1f4ee; cursor: pointer; }
+  .thumb { width: 92px; height: 92px; border-radius: 8px; background: #f5f8f2; flex: none; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 12px; color: #9bb18e; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .iti { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 5px; }
+  .iti .nm { font-size: 14px; font-weight: 600; color: #2b3a24; line-height: 1.35; }
+  .iti .sub { font-size: 12px; color: #8a9782; }
+  .iti .tag { font-size: 11px; color: #4e9c33; background: #eaf6e1; border-radius: 8px; padding: 2px 7px; align-self: flex-start; }
+
+  /* ---------- detail ---------- */
+  .carousel { position: relative; background: #fff; }
+  .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
+  .track::-webkit-scrollbar { display: none; }
+  .track img { flex: none; width: 100%; height: 360px; object-fit: contain; background: #f7f9f5; scroll-snap-align: center; }
+  .dots { position: absolute; bottom: 10px; left: 0; right: 0; display: flex; justify-content: center; gap: 5px; }
+  .dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(0,0,0,.18); display: block; }
+  .dots i.on { background: #4e9c33; width: 14px; border-radius: 3px; }
+  .dots i { cursor: pointer; }
+  .carousel .arr { position: absolute; top: 50%; transform: translateY(-50%); width: 30px; height: 30px; border-radius: 50%; background: rgba(0,0,0,.28); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 20px; line-height: 1; cursor: pointer; user-select: none; z-index: 3; }
+  .carousel .arr.l { left: 8px; }
+  .carousel .arr.r { right: 8px; }
+  .dti { padding: 14px 16px 6px; }
+  .dti h2 { font-size: 18px; color: #22301c; }
+  .dti .meta { font-size: 12px; color: #8a9782; margin-top: 6px; }
+  .tables { padding: 6px 16px 20px; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 10px; font-size: 12px; }
+  th, td { border: 1px solid #e3ebdd; padding: 7px 4px; text-align: center; color: #3c4a34; }
+  th { background: #f4f8f0; color: #2f7d22; font-weight: 600; width: 52px; }
+  .spec-note { font-size: 11px; color: #9aa794; padding: 0 16px 16px; }
+
+  /* ---------- factory / contact ---------- */
+  .fbody { padding: 14px 16px 24px; }
+  .fphotos { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; }
+  .fphotos::-webkit-scrollbar { display: none; }
+  .fphotos img { flex: none; width: 230px; height: 150px; object-fit: cover; border-radius: 10px; }
+  .ftxt { font-size: 13px; line-height: 1.85; color: #3c4a34; margin-top: 10px; }
+  .ftxt p { margin-bottom: 10px; }
+  .stats { display: flex; gap: 8px; margin: 12px 0; }
+  .stat { flex: 1; background: #f4f8f0; border-radius: 10px; padding: 10px 6px; text-align: center; }
+  .stat b { display: block; font-size: 17px; color: #2f7d22; }
+  .stat span { font-size: 11px; color: #83917b; }
+  .ccard { display: flex; align-items: center; gap: 12px; padding: 12px; background: #fff; border: 1px solid #edf2e8; border-radius: 12px; margin-bottom: 10px; }
+  .ccard img { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; flex: none; background: #f0f5ec; }
+  .ccard img.cqr { width: 60px; height: 60px; border-radius: 8px; object-fit: cover; background: #fff; border: 1px solid #e3ede0; }
+  .ccard .ci { flex: 1; }
+  .ccard .ci b { font-size: 15px; color: #22301c; display: block; }
+  .ccard .ci span { font-size: 13px; color: #6c7a64; }
+  .ccard a { font-size: 12px; color: #fff; background: #4e9c33; border-radius: 14px; padding: 6px 12px; text-decoration: none; flex: none; }
+  .cnote { font-size: 12px; color: #8a9782; text-align: center; margin-top: 8px; line-height: 1.8; }
+  .qr { padding: 16px; text-align: center; }
+  .qr img { width: 170px; border-radius: 10px; }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ========== HOME ========== -->
+  <section class="page active" id="page-home">
+    <div class="hero">
+      <div class="logo"><img class="lg" src="img/logo.png" alt="果创佳品"><div class="name">果创水果包装</div></div>
+      <div class="welcome">Welcome<small>果创线上服务平台</small></div>
+    </div>
+    <div class="home-body">
+      <div class="card card-main" onclick="go('page-products')">
+        <img src="img/kiwi_green_01.jpg" alt="产品介绍">
+        <div class="card-cap"><span class="t">产品介绍</span><span class="s">礼盒 · 包装定制</span></div>
+      </div>
+      <div class="row2">
+        <div class="card" onclick="go('page-factory')">
+          <img src="img/factory_01.png" alt="工厂概况">
+          <div class="cap"><span>工厂概况</span><i>›</i></div>
+        </div>
+        <div class="card" onclick="go('page-contact')">
+          <img src="img/avatar_lin.png" alt="联系我们">
+          <div class="cap"><span>联系我们</span><i>›</i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PRODUCTS ========== -->
+  <section class="page" id="page-products">
+    <div class="backbar"><div class="bk" onclick="go('page-home')">‹</div><div class="tt">产品介绍</div></div>
+    <div class="pwrap">
+      <div class="side">
+        <div class="cat active" onclick="pickCat(this)">礼盒定制</div>
+        <div class="cat" onclick="pickCat(this)">塑料袋定制</div>
+        <div class="cat" onclick="pickCat(this)">无纺布袋定制</div>
+      </div>
+      <div class="pmain">
+        <div class="tabs" id="tabs">
+          <div class="tab active" onclick="pickTab(this)">天地盖盒</div>
+          <div class="tab" onclick="pickTab(this)">手提抽屉盒</div>
+          <div class="tab" onclick="pickTab(this)">双层对扣箱盒</div>
+          <div class="tab" onclick="pickTab(this)">翻盖一体硬盒</div>
+          <div class="tab" onclick="pickTab(this)">立体展示盒</div>
+          <div class="tab" onclick="pickTab(this)">对口绳手提盒</div>
+        </div>
+        <div class="items" id="itemsList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== DETAIL ========== -->
+  <section class="page" id="page-detail">
+    <div class="backbar"><div class="bk" onclick="go('page-products')">‹</div><div class="tt">产品详情</div></div>
+    <div class="carousel">
+      <div class="track" id="track">
+        <img src="img/kiwi_green_01.jpg"><img src="img/kiwi_green_02.jpg"><img src="img/kiwi_green_03.jpg">
+        <img src="img/kiwi_green_04.jpg"><img src="img/kiwi_green_05.jpg"><img src="img/kiwi_green_06.jpg">
+      </div>
+      <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="arr l" onclick="stepImg(-1)">‹</div>
+      <div class="arr r" onclick="stepImg(1)">›</div>
+    </div>
+    <div class="dti">
+      <h2 id="dtTitle">猕猴桃 - 天地盖</h2>
+      <div class="meta" id="dtMeta">材质：EB瓦　工艺：彩印</div>
+    </div>
+    <div class="tables">
+      <table>
+        <tr id="sizeRow"><th>Size</th><td>长 —</td><td>宽 —</td><td>高 —</td><td>工艺 彩印</td><td>材质 EB瓦</td></tr>
+      </table>
+      <table>
+        <tr id="specRow"><th>Spec</th><td>规格请咨询业务经理</td></tr>
+      </table>
+    </div>
+    <div class="spec-note">以上为设计稿示意参数，最终以打样确认为准。价格请咨询业务经理。</div>
+  </section>
+
+  <!-- ========== FACTORY ========== -->
+  <section class="page" id="page-factory">
+    <div class="backbar"><div class="bk" onclick="go('page-home')">‹</div><div class="tt">工厂概况</div></div>
+    <div class="fbody">
+      <div class="fphotos">
+        <img src="img/factory_01.png"><img src="img/factory_02.png"><img src="img/factory_03.jpg">
+        <img src="img/factory_04.jpg"><img src="img/factory_05.jpg"><img src="img/factory_06.jpg"><img src="img/factory_07.jpg">
+      </div>
+      <div class="stats">
+        <div class="stat"><b>10+</b><span>行业深耕</span></div>
+        <div class="stat"><b>1亿</b><span>2025年产值</span></div>
+        <div class="stat"><b>15000㎡</b><span>工厂占地</span></div>
+        <div class="stat"><b>8大仓</b><span>全国布局</span></div>
+      </div>
+      <div class="ftxt">
+        <p>安徽锦之鑫包装材料有限公司，深耕生鲜包装行业超10年，2025年年产值达1亿，具备完善履约能力。布局PET、软包装等全品类自有工厂，安徽耗材产业园一期已投产，工厂占地面积15000㎡。</p>
+        <p>全国设8大仓、多直营门店，支持多方式配送与跨区域调货，供货及时；拥有标准化品控、系统化运营体系，全流程服务团队可提供定制化服务，服务生鲜产业链全类型客户，履约经验丰富。</p>
+        <p>公司核心团队拥有10余年生鲜包装行业经验，架构完善、专业能力突出。核心管理团队统筹全链路运营，把控行业趋势；设计团队深耕水果包装设计，可定制化输出方案；选品、运营、物流、售后全流程服务团队，提供3000+品类选品、精细化运营、高效配送及一对一售后；专项团队可前置规划应季产品，配套输出营销方案，赋能项目合作。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT ========== -->
+  <section class="page" id="page-contact">
+    <div class="backbar"><div class="bk" onclick="go('page-home')">‹</div><div class="tt">联系我们</div></div>
+    <div class="fbody">
+      <div class="ccard"><img src="img/avatar_lin.png"><div class="ci"><b>林老板</b><span>15888456719</span></div><img class="cqr" src="img/qr_lin.jpg?v=3" alt="林老板微信"><a href="tel:15888456719">拨号</a></div>
+      <div class="ccard"><img src="img/avatar_tang.png"><div class="ci"><b>唐经理</b><span>18381196701</span></div><img class="cqr" src="img/qr_tang.png?v=3" alt="唐经理微信"><a href="tel:18381196701">拨号</a></div>
+      <div class="ccard"><img src="img/avatar_lei.png"><div class="ci"><b>雷经理</b><span>15823400838</span></div><img class="cqr" src="img/qr_lei.jpg?v=3" alt="雷经理微信"><a href="tel:15823400838">拨号</a></div>
+      <div class="ccard"><img src="img/avatar_chen.png"><div class="ci"><b>陈经理</b><span>17781394591</span></div><img class="cqr" src="img/qr_chen.jpg?v=3" alt="陈经理微信"><a href="tel:17781394591">拨号</a></div>
+      <div class="ccard"><img src="img/avatar_pan.png"><div class="ci"><b>潘经理</b><span>18208125925</span></div><img class="cqr" src="img/qr_pan.png?v=3" alt="潘经理微信"><a href="tel:18208125925">拨号</a></div>
+      <div class="cnote">长按识别二维码添加微信<br>果创水果包装 · 果创线上服务平台</div>
+    </div>
+  </section>
+
+</div>
+<script>
+  function go(id) {
+    document.querySelectorAll('.page').forEach(function (p) { p.classList.remove('active'); });
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0, 0);
+    try { location.hash = id; } catch (e) {}
+  }
+  function pickCat(el) {
+    el.parentNode.querySelectorAll('.cat').forEach(function (c) { c.classList.remove('active'); });
+    el.classList.add('active');
+  }
+  function pickTab(el) {
+    el.parentNode.querySelectorAll('.tab').forEach(function (t) { t.classList.remove('active'); });
+    el.classList.add('active');
+    renderList(el.textContent.trim());
+  }
+  function boxItems(box) {
+    return [
+      {name: '猕猴桃 - ' + box, sub: '案例图待补充', img: ''},
+      {name: '耙耙柑 - ' + box, sub: '案例图待补充', img: ''},
+      {name: '苹果 - ' + box, sub: '案例图待补充', img: ''}
+    ];
+  }
+  var BOXLIST = {
+    '天地盖盒': [
+      {key: 'kiwi', name: '猕猴桃 - 天地盖', sub: '青绿款 · 单盒展示', img: 'img/kiwi_green_01.jpg'},
+      {key: 'papa', name: '耙耙柑 - 天地盖', sub: '春见 · 单盒展示', img: 'img/papa_01.jpg'},
+      {key: 'apple', name: '苹果 - 天地盖', sub: '红色天地盖 · 单盒展示', img: 'img/apple_01.jpg'}
+    ],
+    '手提抽屉盒': [
+      {key: 'kiwi_drawer', name: '猕猴桃 - 手提抽屉盒', sub: '阳光金果 · 开盒展示', img: 'img/kiwi_drawer_01.jpg'},
+      {key: 'papa_drawer', name: '耙耙柑 - 手提抽屉盒', sub: '单盒展示', img: 'img/papa_drawer_01.jpg'},
+      {key: 'apple_drawer', name: '苹果 - 手提抽屉盒', sub: '9格抽拉盒+隔板 · 加厚三层瓦楞', img: 'img/apple_drawer_01.jpg'}
+    ],
+    '双层对扣箱盒': [
+      {key: 'kiwi_double', name: '猕猴桃 - 双层对扣箱盒', sub: '甜弥之恋 · 陈列展示', img: 'img/kiwi_double_01.jpg'},
+      {key: 'papa_double', name: '耙耙柑 - 双层对扣箱盒', sub: '国潮款 · 开盒展示', img: 'img/papa_double_01.jpg'},
+      {key: 'apple_double', name: '苹果 - 双层对扣箱盒', sub: '25122吉红叠萃 · 烫金×哑膜', img: 'img/apple_double_01.jpg'}
+    ],
+    '翻盖一体硬盒': [
+      {key: 'kiwi_flip', name: '猕猴桃 - 翻盖一体硬盒', sub: '单盒展示', img: 'img/kiwi_flip_01.jpg'},
+      {key: 'papa_flip', name: '耙耙柑 - 翻盖一体硬盒', sub: 'Orange · 单盒展示', img: 'img/orange_01.jpg'},
+      {key: 'apple_flip', name: '苹果 - 翻盖一体硬盒', sub: 'Red Apple · 单盒展示', img: 'img/apple_flip_01.jpg'}
+    ],
+    '立体展示盒': [
+      {key: 'kiwi_stand', name: '猕猴桃 - 立体展示盒', sub: '阳光鲜萃 · 场景展示', img: 'img/kiwi_stand_01.jpg'},
+      {key: 'orange_stand', name: '耙耙柑 - 立体展示盒', sub: '心想事橙 · 场景展示', img: 'img/orange_stand_01.jpg'},
+      {key: 'apple_stand', name: '苹果 - 立体展示盒', sub: '8/12粒开口箱 · 产品信息', img: 'img/apple_stand_01.jpg'}
+    ],
+    '对口绳手提盒': [
+      {key: 'kiwi_handbox', name: '猕猴桃 - 对口绳手提盒', sub: '单盒展示', img: 'img/kiwi_handbox_01.jpg'},
+      {key: 'papa_rope', name: '耙耙柑 - 对口绳手提盒', sub: '春见 · 单盒展示', img: 'img/papa_rope_01.jpg'},
+      {key: 'apple_rope', name: '苹果 - 对口绳手提盒', sub: 'Apple Fresh 13号 · 单盒展示', img: 'img/apple_rope_01.jpg'}
+    ]
+  };
+  var PENDING = {};
+  var phN = 0;
+  function renderList(box) {
+    var list = BOXLIST[box] || BOXLIST['天地盖盒'];
+    var html = '';
+    list.forEach(function (it) {
+      var key = it.key;
+      if (!it.img) { phN++; key = 'ph' + phN; PENDING[key] = it.name; }
+      html += "<div class=\"item\" onclick=\"openDetail('" + key + "')\">";
+      html += '<div class="thumb">' + (it.img ? '<img src="' + it.img + '" alt="">' : '案例图待补') + '</div>';
+      html += '<div class="iti"><div class="nm">' + it.name + '</div><div class="sub">' + it.sub + '</div><div class="tag">查看详情 ›</div></div>';
+      html += '</div>';
+    });
+    document.getElementById('itemsList').innerHTML = html;
+  }
+  var DETAIL = {
+    kiwi: {
+      title: '猕猴桃 - 天地盖',
+      meta: '材质：EB瓦　工艺：彩印',
+      imgs: ['img/kiwi_green_01.jpg','img/kiwi_green_02.jpg','img/kiwi_green_03.jpg','img/kiwi_green_04.jpg','img/kiwi_green_05.jpg','img/kiwi_green_06.jpg'],
+      size: ['长 —','宽 —','高 —','工艺 彩印','材质 EB瓦'],
+      spec: ['规格请咨询业务经理']
+    },
+    papa: {
+      title: '耙耙柑 - 天地盖',
+      meta: '春见 · 单盒展示',
+      imgs: ['img/papa_01.jpg','img/papa_02.jpg','img/papa_03.jpg','img/papa_04.jpg','img/papa_05.jpg','img/papa_06.jpg'],
+      size: ['长 —','宽 —','高 —','工艺 —','材质 —'],
+      spec: ['规格请咨询业务经理']
+    },
+    papa_flip: {
+      title: '耙耙柑 - 翻盖一体硬盒',
+      meta: 'Orange · 单盒展示',
+      imgs: ['img/orange_01.jpg','img/orange_02.jpg','img/orange_03.jpg','img/orange_04.jpg'],
+      size: ['长 —','宽 —','高 —','工艺 —','材质 —'],
+      spec: ['规格请咨询业务经理']
+    },
+    apple: {
+      title: '苹果 - 天地盖',
+      meta: '材质：瓦楞纸（EB瓦）　工艺：彩印',
+      imgs: ['img/apple_01.jpg','img/apple_02.jpg','img/apple_03.jpg','img/apple_04.jpg','img/apple_05.jpg','img/apple_06.jpg'],
+      size: ['长 —','宽 —','高 —','工艺 彩印','材质 EB瓦'],
+      spec: ['规格请咨询业务经理']
+    },
+    apple_drawer: {
+      title: '苹果 - 手提抽屉盒（9格抽拉盒+隔板）',
+      meta: '材质：加厚三层瓦楞　厚 1.2mm',
+      imgs: ['img/apple_drawer_01.jpg','img/apple_drawer_02.jpg','img/apple_drawer_03.jpg','img/apple_drawer_04.jpg','img/apple_drawer_05.jpg','img/apple_drawer_06.jpg'],
+      size: ['长 34','宽 11.5','高 34.5','工艺 —','材质 加厚三层瓦楞'],
+      spec: ['9格装<br>格子 9.5×9.5×10cm']
+    },
+    kiwi_drawer: {
+      title: '猕猴桃 - 手提抽屉盒（阳光金果）',
+      meta: '材质：EB瓦　工艺：彩印',
+      imgs: ['img/kiwi_drawer_01.jpg','img/kiwi_drawer_02.jpg','img/kiwi_drawer_03.jpg','img/kiwi_drawer_04.jpg','img/kiwi_drawer_05.jpg','img/kiwi_drawer_06.jpg'],
+      size: ['长 —','宽 —','高 —','工艺 —','材质 —'],
+      spec: ['规格请咨询业务经理']
+    },
+    papa_drawer: {
+      title: '耙耙柑 - 手提抽屉盒',
+      meta: '材质：EB瓦　工艺：彩印',
+      imgs: ['img/papa_drawer_01.jpg','img/papa_drawer_02.jpg','img/papa_drawer_03.jpg','img/papa_drawer_04.jpg','img/papa_drawer_05.jpg','img/papa_drawer_06.jpg'],
+      size: ['长 —','宽 —','高 —','工艺 —','材质 —'],
+      spec: ['规格请咨询业务经理']
+    },
+    apple_double: {
+      title: '苹果 - 双层对扣箱盒（25122吉红叠萃）',
+      meta: '工艺：烫金×哑膜',
+      imgs: ['img/apple_double_01.jpg','img/apple_double_02.jpg','img/apple_double_03.jpg','img/apple_double_04.jpg','img/apple_double_05.jpg','img/apple_double_06.jpg','img/apple_double_07.jpg'],
+      size: ['长 365','宽 265','高 205','工艺 烫金×哑膜','材质 —'],
+      spec: ['内盒×2<br>350×255×95mm', '内托+托盖<br>330×235×45mm / 330×235×30mm', '不干胶 60mm']
+    },
+    papa_double: {
+      title: '耙耙柑 - 双层对扣箱盒',
+      meta: '国潮款 · 开盒展示',
+      imgs: ['img/papa_double_01.jpg'],
+      size: ['长 —','宽 —','高 —','工艺 —','材质 —'],
+      spec: ['规格请咨询业务经理']
+    },
+    kiwi_double: {
+      title: '猕猴桃 - 双层对扣箱盒（甜弥之恋）',
+      meta: '材质：EB瓦　工艺：彩印',
+      imgs: ['img/kiwi_double_01.jpg','img/kiwi_double_02.jpg','img/kiwi_double_03.jpg','img/kiwi_double_04.jpg','img/kiwi_double_05.jpg'],
+      size: ['长 —','宽 —','高 —','工艺 —','材质 —'],
+      spec: ['规格请咨询业务经理']
+    },
+    apple_flip: {
+      title: '苹果 - 翻盖一体硬盒',
+      meta: '材质：翻盖一体硬盒　工艺：彩印',
+      imgs: ['img/apple_flip_01.jpg','img/apple_flip_02.jpg','img/apple_flip_03.jpg','img/apple_flip_04.jpg','img/apple_flip_05.jpg'],
+      size: ['长 —','宽 —','高 —','工艺 彩印','材质 翻盖一体硬盒'],
+      spec: ['规格请咨询业务经理']
+    },
+    kiwi_flip: {
+      title: '猕猴桃 - 翻盖一体硬盒',
+      meta: '绿心猕猴桃 · 单盒展示',
+      imgs: ['img/kiwi_flip_01.jpg','img/kiwi_flip_02.jpg','img/kiwi_flip_03.jpg','img/kiwi_flip_04.jpg','img/kiwi_flip_05.jpg','img/kiwi_flip_06.jpg'],
+      size: ['长 —','宽 —','高 —','工艺 —','材质 —'],
+      spec: ['规格请咨询业务经理']
+    },
+    orange_stand: {
+      title: '耙耙柑 - 立体展示盒',
+      meta: '心想事橙 · 场景展示',
+      imgs: ['img/orange_stand_01.jpg','img/orange_stand_02.jpg','img/orange_stand_03.jpg','img/orange_stand_04.jpg','img/orange_stand_05.jpg'],
+      size: ['长 —','宽 —','高 —','工艺 —','材质 —'],
+      spec: ['规格请咨询业务经理']
+    },
+    kiwi_stand: {
+      title: '猕猴桃 - 立体展示盒',
+      meta: '阳光鲜萃 · 场景展示',
+      imgs: ['img/kiwi_stand_01.jpg','img/kiwi_stand_02.jpg','img/kiwi_stand_03.jpg','img/kiwi_stand_04.jpg','img/kiwi_stand_05.jpg','img/kiwi_stand_06.jpg'],
+      size: ['长 —','宽 —','高 —','工艺 —','材质 —'],
+      spec: ['规格请咨询业务经理']
+    },
+    papa_rope: {
+      title: '耙耙柑 - 对口绳手提盒',
+      meta: '春见 · 单盒展示',
+      imgs: ['img/papa_rope_01.jpg','img/papa_rope_02.jpg','img/papa_rope_03.jpg','img/papa_rope_04.jpg','img/papa_rope_05.jpg'],
+      size: ['长 —','宽 —','高 —','工艺 —','材质 —'],
+      spec: ['规格请咨询业务经理']
+    },
+    apple_rope: {
+      title: '苹果 - 对口绳手提盒（Apple Fresh 13号）',
+      meta: '材质：加厚三层瓦楞　工艺：覆亮膜',
+      imgs: ['img/apple_rope_01.jpg','img/apple_rope_02.jpg','img/apple_rope_03.jpg','img/apple_rope_04.jpg','img/apple_rope_05.jpg'],
+      size: ['长 33','宽 16','高 26','工艺 覆亮膜','材质 加厚三层瓦楞'],
+      spec: ['苹果13号<br>33×16×26cm']
+    },
+    apple_stand: {
+      title: '苹果 - 立体展示盒（8/12粒开口箱）',
+      meta: '材质：三层E瓦楞',
+      imgs: ['img/apple_stand_01.jpg','img/apple_stand_02.jpg','img/apple_stand_03.jpg','img/apple_stand_04.jpg','img/apple_stand_05.jpg','img/apple_stand_06.jpg','img/apple_stand_07.jpg'],
+      size: ['长 440','宽 230','高 105','工艺 —','材质 三层E瓦楞'],
+      spec: ['8粒装<br>440×230×105mm', '12粒装<br>440×320×105mm']
+    },
+    kiwi_handbox: {
+      title: '猕猴桃 - 对口绳手提盒',
+      meta: '材质：EB瓦　工艺：彩印',
+      imgs: ['img/kiwi_handbox_01.jpg','img/kiwi_handbox_02.jpg','img/kiwi_handbox_03.jpg','img/kiwi_handbox_04.jpg','img/kiwi_handbox_05.jpg','img/kiwi_handbox_06.jpg'],
+      size: ['长 —','宽 —','高 —','工艺 —','材质 —'],
+      spec: ['规格请咨询业务经理']
+    }
+  };
+  function openDetail(key) {
+    var d = DETAIL[key];
+    var track = document.getElementById('track');
+    if (!d) {
+      track.innerHTML = '<div style="flex:none;width:100%;height:300px;display:flex;align-items:center;justify-content:center;color:#9aa794;font-size:13px">案例图待补充</div>';
+      document.getElementById('dots').innerHTML = '';
+      document.getElementById('dtTitle').textContent = PENDING[key] || '案例图待补充';
+      document.getElementById('dtMeta').textContent = '案例图待补充';
+      document.getElementById('sizeRow').innerHTML = '<th>Size</th><td>—</td>';
+      document.getElementById('specRow').innerHTML = '<th>Spec</th><td>—</td>';
+      go('page-detail');
+      return;
+    }
+    track.innerHTML = d.imgs.map(function (s) { return '<img src="' + s + '">'; }).join('');
+    document.getElementById('dots').innerHTML = d.imgs.map(function (_, i) { return '<i onclick="setImg(' + i + ')"' + (i === 0 ? ' class="on"' : '') + '></i>'; }).join('');
+    document.getElementById('dtTitle').textContent = d.title;
+    document.getElementById('dtMeta').textContent = d.meta;
+    document.getElementById('sizeRow').innerHTML = '<th>Size</th>' + d.size.map(function (s) { return '<td>' + s + '</td>'; }).join('');
+    document.getElementById('specRow').innerHTML = '<th>Spec</th>' + d.spec.map(function (s) { return '<td>' + s + '</td>'; }).join('');
+    track.scrollLeft = 0;
+    go('page-detail');
+  }
+  function setImg(i) {
+    var track = document.getElementById('track');
+    var n = track.querySelectorAll('img').length;
+    if (!n) return;
+    if (i < 0) i = 0;
+    if (i > n - 1) i = n - 1;
+    track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' });
+  }
+  function stepImg(d) {
+    var track = document.getElementById('track');
+    var n = track.querySelectorAll('img').length;
+    if (!n) return;
+    var i = Math.round(track.scrollLeft / track.clientWidth) + d;
+    setImg(i);
+  }
+  (function () {
+    var track = document.getElementById('track');
+    var dots = document.getElementById('dots').children;
+    if (!track) return;
+    track.addEventListener('scroll', function () {
+      var i = Math.round(track.scrollLeft / track.clientWidth);
+      if (i < 0) i = 0; if (i > dots.length - 1) i = dots.length - 1;
+      for (var k = 0; k < dots.length; k++) dots[k].className = k === i ? 'on' : '';
+    }, { passive: true });
+  })();
+  (function () {
+    var tabs = document.getElementById('tabs');
+    if (!tabs) return;
+    tabs.addEventListener('wheel', function (e) {
+      if (tabs.scrollWidth > tabs.clientWidth) {
+        tabs.scrollLeft += (e.deltaY || e.deltaX);
+        e.preventDefault();
+      }
+    }, { passive: false });
+    var down = false, sx = 0, sl = 0;
+    tabs.addEventListener('mousedown', function (e) { down = true; sx = e.pageX; sl = tabs.scrollLeft; });
+    window.addEventListener('mouseup', function () { down = false; });
+    tabs.addEventListener('mousemove', function (e) { if (down) tabs.scrollLeft = sl - (e.pageX - sx); });
+  })();
+  renderList('天地盖盒');
+  (function () {
+    var h = location.hash.slice(1);
+    if (h.indexOf('detail=') === 0) { openDetail(h.slice(7)); return; }
+    if (h.indexOf('box=') === 0) {
+      var box = decodeURIComponent(h.slice(4));
+      var tabs = document.getElementById('tabs');
+      for (var i = 0; i < tabs.children.length; i++) {
+        if (tabs.children[i].textContent.trim() === box) { tabs.children[i].click(); break; }
+      }
+      go('page-products');
+      return;
+    }
+    if (h && document.getElementById(h)) go(h);
+  })();
+</script>
+</body>
+</html>
